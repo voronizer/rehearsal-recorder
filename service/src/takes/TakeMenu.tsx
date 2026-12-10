@@ -45,8 +45,13 @@ export function TakeMenu({
             <Ellipsis />
           </Button>
         </DropdownMenuTrigger>
+        {/* No scroll of its own: the Move to song list sits inside this
+            menu, and End in that list would scroll the menu from under the
+            pointer, which closes the list (seen in Chrome 159). Three lines
+            always fit. */}
         <DropdownMenuContent
           align="end"
+          className="overflow-visible"
           onCloseAutoFocus={(e) => {
             if (naming.current) e.preventDefault()
             naming.current = false
